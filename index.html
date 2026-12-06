@@ -230,6 +230,10 @@
                                     <span class="font-medium"><span class="inline-block w-6 text-ambermath-600 font-bold">06</span> ใบงานที่ 6</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-300 group-hover:text-royal-900 group-hover:translate-x-1 transition-all"></i>
                                 </button>
+                                <button onclick="openPDF(pdfLinks.seminar, 'ใบงานการสัมมนาหลังฝึก')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-royal-100/60 hover:text-royal-900 flex items-center justify-between transition-colors group">
+                                    <span class="font-medium"><span class="inline-block w-6 text-ambermath-600 font-bold"><i class="fa-solid fa-chalkboard-user text-xs"></i></span> สัมมนาหลังฝึก</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-slate-300 group-hover:text-royal-900 group-hover:translate-x-1 transition-all"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -289,6 +293,9 @@
                     </button>
                     <button onclick="openPDF(pdfLinks.ws6, 'ใบงานที่ 6 : การสะท้อนผลการเรียนรู้สู่รูปแบบชุมชนแห่งการเรียนรู้ (PLC)'); toggleMobileMenu();" class="text-left px-4 py-2.5 rounded-xl text-sm text-white bg-royal-900 border border-royal-800 hover:border-ambermath-400 flex items-center gap-2">
                         <span class="text-ambermath-400 font-bold">06</span> ใบงานที่ 6
+                    </button>
+                    <button onclick="openPDF(pdfLinks.seminar, 'ใบงานการสัมมนาหลังฝึก'); toggleMobileMenu();" class="col-span-2 text-left px-4 py-2.5 rounded-xl text-sm text-white bg-royal-900 border border-royal-800 hover:border-ambermath-400 flex items-center gap-2">
+                        <span class="text-ambermath-400 font-bold"><i class="fa-solid fa-chalkboard-user"></i></span> ใบงานการสัมมนาหลังฝึก
                     </button>
                 </div>
             </div>
@@ -729,7 +736,6 @@
                             <img src="data:image/webp;base64,UklGRoQpAABXRUJQVlA4WAoAAAAQAAAAfAAA2wAAQUxQSCgJAAAB50cmbbPWv+5dFRARObJyJCWlBINGkhQNPIN/wbc793kFEf2fAAAgyQ29XXCpXJFc5gRACQtJ3z0AEOkFFN1cFi0JyUfLEtlS5MHuPKyBCiX9d48kLIE9uFPhJMyWhTN8/ibNkVxIPg1YvwV88f9/uPH/f7d7JpmkQY3t1u0a77Xx4tu2eWTbPLKNU9v2y16jr+3a3i2SJvM4aF9tZvKctw8iYgKIqjCmJhoLAhi/VGKqMBwvDPBTXkdPMr10yJty+sFLnD06UQwAuUwGyrYVFg76Q4vTXluTpoyeLgaH95zZezxdrOBsyUhkW4cWrm7v7k76GWY+OXF95NxgJjVedJOATGfvo5Yu62lJC8DQIxgIsLndnYxdL7qIZNOi1Tcu6mv1BRhitoZQuqFQVxm7LscIr+PW93576UAdYKLqhhJ1hczYYBK5hOzWD/3lzEQSTIQqQSKb+PStBZBcke7sXb64KYmJKJq4dve3/njJADkg1bXuhnm5BIiICibu+9Wd5y5eAKsxwZzNm/oyGFE2Vc6OXNy3Y0VbGlRDlmhqaOzMgYh+cO3c8551S1caq6HM4gGP2h3Y9rgb1s1NoxoxS7UUqFkDrzCwaftQgtqsKySobQG5vs5su1cL+cFF6aC2ADPU/u6FicgJr63dw4nWlbOoWXHccKlFbPLgcDm+VDx6ylwiA4uOlcsVw6mGochc2n8Z59ro5aiUj++95h5O7MxEw07suoq55/rI8miMHRqZFA6+dEtrBMTufSWcXH7WllR4+H8ewVxkLL+lMzTRf9uocLKym9ekwsJ/1sOYm9DQjZ0oFNH/xVG5ivzm1b6Fgm6+DXdr3vZWFEru1UdkziK/pIswRcvKVuFs09DKnIVgmrfQx92i6+Z+VD0yCwdk7sL8BV1Y1cSclU24vdCRJsSWoTqnifaVTahahu9jLoPs3Fz1yMxrx/HqGkxQZZFd3Ok408BgqlqQSHuOg5Sv6mG43/h/n4q18qVx5wVStYzrO44570yQrBYqD49U5DRd2ZVF1TJO3HYGc9nk/ad8QtSKb5zF3caZX99VCgN/8/dLmKvEw/deUyhkX3Ecd4/uO2aEKpbeW5KjjCs7zmPTCKQqQPZPxzE3gd9aByAeUbMT9+4oy02iaWUbAhJ+bmDO1boU1UgkcbZXlwTUtGLdwrWLsm941pA/K9Q7lDRXYQC9T7x5cZefW3T6wS/emJkVfhqn1w0+5UXzEgD51r62hM3KzGnZW5+7qcszhJmBzc7plrvlVVvrTEyVBJjiI3/Ttm0ZZlkeLcXGgpd0Z5i5Mbb7SBAXHWLWKp84U4kLUU0LbEYWOKzKwiqPZJtfOYRiJblsyZ6d04nOZ21IWKyQXJrfPR1knvCkrClWaGg9M53B/Fu7iBnJpgNyG9b4Fi8z19yFdabYIuEniJfAEjMBFC9XLrTEWMMNy7xZICk2rDBQYJbCn9sUE0Ies7LMmjV+LASIKpoGt7bEgF08OlEVSPf155yn4Ni+8eqIwvIeOY+JMaO65jXXyxyHRPUNIacJEaqQOcskwlcQOMoCsAhcuG3USRNHzktE4Ownf3Kk4h5d3XeaSFb+8LEv3XfdHCNVxivR0MTu7/zwBK5BKBqQbB9qkVskw4iqmeFUk0R0zXCriLZzUIQMw6mVcxeDKAW4NVHcc6hCVFU5dbriFFPlyhhRNY3vGwlcIkBEp3TtahGnSERX5eHhSRwamIiyXdx/ylxyvi5SGtt9JMCdxrllRNlODF/BqcFjIuU/eB7HPjZSg0dKMZZcOYrFlrrWBsKxj4nQwucsw7V+QzIy+a031ZtbRMejGlEklFhwyxycW7+0E4uEdT1tfco5lliwJEkk/XVP7MTBcxY1REF03jgk94jCqi4UnqVWb86bezCvOUsUO28cwtHCwkut3pxHTmru8wlbzL1pnnCxmLssj0IyLVhfwNHpvEfouYXdmKMwwhatK5uRq6JYaE8T25Za0IPFlUgNdhHj8jx3BZYIzeGm85dz8SU7eg0sLLnKGD1Uj8KyiUlHwaFjPkaoRunAEeQkje5IopBQeeQUjh457GOEPlkKnGTHf9ZB+KLtJTclzD0iVedFALyVNzQip5iBJCOKou2GhcKpYvRSmcgmBxZknTJ54eE7dowrMqQGF2XMGddHDnzvt/edrhDh1v6MyRX7Pv/3vxwuEmklJUeY7nv7XysoWoArCP76vrswom0jH33MR0YCBxhjO46aiLod+sgTvnIdqzm4sOcCNWinf/ITo/Y1ueOhUk00tFfyqOYY33/MVAvJnOfhQL/JJ/pmFmC4MN2UrgFMCDcaERcyjJg2Aky40yxaXj6J4dC6XLTaljYa7jQNLk5ZlJp66nBqe1cSRcck3CoR2aBixPipo5Mxptt3lmOsftOqZIw1LGsjxhNpL85ivnh+PM4u3jViMVa88xdnYowTP7l7MsbILuiIM/kpxRhGNSw+AGlWtW4RAzSzK8VSTXn5TMQkgZmBIU79fOwMVjMiu6IHi9RUQxLAqR98c/AaNWyp7mairtKxo+fHKV8bP/zHH+15LHGbn7e8bfH8a8NXgzYPz+IGUv6c9nRz2iPeZTElwDD+x7J+bjq+ROfKehRXkG5MEefGP/GVSqydfHhSsSU7vq+IxRWUJ434FrFuSijGCgOLfBRXHTf03ZAirju2dBbbFFNq39JcqhDPInPzK5Z6xHbvY5d4xLVlNqxPW1yJvpt7UVxZatXajBHTItnRSpxLsfYvvJUrLrh+tbkmjMmRow6wfVeSWA2gykN/Oa+wLLTg4M52atM4/YOfXQjFAIUUDP+jQTUC5Ye+9tMLYKgKBkLFixMhmAiGb8tSw5MPfv1nZ00ANhMxbXF05HsfvzvAQLMyBMGlfXvqqenyg1/+6t+6Cs0pZmwwcb50Zc9n3/KM198dGIBpBgYCgkt7dp5rVW2B17G9o29FoX5e3qarnDxaTpy579L14fPFcctuf87Gdj/LLIvFy4cu7v3bUeHCRH1LqmNZY/AIh/cVNX62aMbUTP+a3p5lzW2N06l89nLpwIHTu89evogLxVRlPKa3yRLTCgzA91t7WpYOJKYb33m4eOpksWggF0wVxkwFGLP0GvOahsrla0wVRrQBVlA4IDYgAAAQbACdASp9ANwAPj0YiUMiIaEXDOZYIAPEoA0jJr4D64/oPN3sn+I/FHJ9GY7T/NvtZ/33qt8wn9M/1X63/mN+473lPSb/dvUN/rX+762P0FP1A63P9yf2V9xL+j5rt/Tfwl/RbyR/tf5LfuB6w/jHy/90/uf7Df2L/t/6z4r/6rxAdI/878jvdT+Qfbb8R/dP8J/rP8B+5/yv/sPCP4jf4v5T/AF+M/zD+9f2v9uP8N+4nuP7Oa0X/K9QX2b+if6T/E/4P/r/4P0nf6/0Z+vH/H/Lv6AP5P/Pv8r+Yv+X///1v/if9j4wn4L/Q/7P3A/5x/ZP9J/mf3J/1v/////4w/z3/N/zn+k/83+39uP5v/df+X/kv8v/6f8p9g/8m/oP+l/vH+R/8P+T////f+7f/7e5v9uv//7oP7Cf9Fs4AWTC39pmIZfdRE2fBfv6oD6q2G/fvjssnv+gQDmxYvAb21IPgmhtCSQbDHvNzp3mWQN8Y0ao29Udl+01fmw2iw8dwZLuUsRWr0vrgDaVkttT/39ezV2olQpffFureMUccRu+QnVkE0ZdCNuFtiTk9Tk2BJp5K6rs3LC3VTMB5JvRC21zisCKi1D1tCSY5VGeG0ms49nQoy7nZLpYFljmnxuDn6wu70pdv1DsMNSfhCJNxoeTGu4Xp3pa1fJaF6vM8+6eGCYsumkRePXby+ECRCJO58fyc9z0q+M2hcFHBk+1YQkSJcyrWPKOoxJQfoFaFo6MsUut09IErUZ5uEuD5uzmSahAf+mvXHSdrQNBFfofPga1zHG2thzK2kVuEkVudffL5dtZLZx/y8Tye/xwnktqrzxrecgAAGEVQuMGGXvmFL7f7NkbSmcWuKxixsXGa3JtK+81HEfUVraNb9XARUDH3BxNY/Fl5hrWx8Z+/6oBId22peOO+nWi38bQ9qmBAbNVGvRD6UzSdTAY5tGwbBGjLex0Q2g558l9OdaMVtLkdO1xdTHcFesjlx+0bJsWftja/j9p2PdziGDivFr8FjjjI+6XBMFGiJh6pqg9VV6BmlHZDVJTJCfJPJ68CHkmDahouj9HAqZiogku2A3OtljTb5zsZ/AH+SZGYNprqSS02/yIFHZ1QDpifdXmHSoVOvCjbAkytG4LJVST/fpV7MMozHrbkSJ1ccAA/vWs1Z9g+Rhxhnpmy4drSKomMmaIJ/Ja9JjwAZfl+jhjXbvA62NvomS8xWzqZaJwYEb4CT/3vtKuWKIFts8st0enkkqI+UZF9Gwaxw1bssNF+BCUpD8L0nASz1bd2L0LPpQfYY6fRAyokrUTgToQiv8sDH9BY3Mi4XnXPCI59P2Q3jtywpMybCVYzjNLd2wfyDdRbAP/efK+AZLI+XPflkDMMnqV9ksYpXzjUtfbcLdIaSTIIYrjTWkC45ILLuEnGdf+RUHyvbKcs3EU2PDolKIk2qv7UB8Eyehke9aboBtrOBuE2hb9VYFJx0m7+hRfkpL8z7edbpqENRc/gdXnQJfvIZ0s/Fy0llUTX3FY3KStM7Nuf6FsZw7/JI+VPiRHn+PwJ4bFxe803xC74Ef4qQ6tkTMq1ryc/0xc2h9elsDbVAYkyviQQDsgGlrwxN62UR1pVPymlZ0Tl8fTKMBExMFUJfkCaqGKXKlPIe98JWTYTs75quf+pReV+VIL/eJQ1MDe262MAmOCGWLzR7jWfyJZ2Olo9GEt4RkpAzwZDE5G/E7V6D5u1qxbCYKRl4nrfkrT1683f2TF+PxxYnH66vnyznjDMFv614e8lnUilreL0r5GHSamzqKhR+Fva5eCcw6fzc57cKvbiJzOe5RK/7tnMtndiHWe6oPUlDWp7BSchA0gKIrRLjDcdxPxCGJe/yqjOwcJdgNV36j/zq+fHjKOU/ULdnhuIwarXFOk1CpPAv+uvkJNegFWC5886lOMcPNL32PFhEEFeFyHv6eT5l8+NRUCvfg4AQLRg2pwQWak3x5iItZx3ki7cABny/pD4tbR6M+a0wXQ7HkHiNHiRj9biR2M/qIMAAALFWoKw5ks+6WRjldv4v2l97gYKC7Pmqf5JWOgKxDwfInAH7HuIypswMUSA8umDeuHpqHkTZLPDK7gZ6rZLzUm4ihQk1UqD49Tk+PgieBfSdUVrKEJiXsphg78ViTzSiR7hwQvEtO4lTFnpwjHEXbIMJwiHJKPwXrRK/47eIZ3fl/+ZwQYrA2hDsWKOpTlF/W51HpntNqUyE7vkrU2l7+Yqh750/3XDKEdQLvBka6dKobSnauUqzK48EqgMG2lXaZGoIO+RAnfHanC3oelca5dggHsPnruZoIWzjC2LR3yNEnXQsG9/bEaers/Z0aKM1wvy9uwZlGJgUQVEsf1v8RMa4CSM2DxNn8GvG1x0HTNUXw+zCle6WBZDM0EEr0U3NWgYwN5yIiWnsyLxw/p/4Nmsfo0WGuqC3GXhr0vWcVVIqeCeJtqiwS7UHtJrsylxxIpFQWnaKZWEsrMZIQX7VJHnSyhmW8lksz71fTt90aJ6t/RTsoEbJmzfFqk2EuGBOBxwtGRfvaRHCZJYc7OExz9NbVEE4B5O+H0GXyubccByv8WVMfyOphHycWaNXVktqeEwGD9HM5Gyyl4okaxTinvcMpEUKaBiyxpMdgOFUZBheRwIk4rIewXSETcqMRTAqyTO3gAl1AuDYw41pr4YJ1HaPmcH5n2K9Sto6iXqEw3ouZrJ7RkdrxuqnRSEdnvNTq1711oNHomuJmDe47xU25w+Ww6/Bzcr+N4AdKSbkvHKR1hsWO3hBJDEfr2I45lJ9lk9uzgCj3uthKjlIwS+QKV6kU0lTRQFZs1+wv0WrCe0cPJefTyBzSfylfyzfbfYe1cxOGVVVk2T1cbMZFW6oeiiSODE4Fitg49FIbm599KYGERcVi7Rhq+qFTIYS0N6trkvWJzBJ7K2Qqf+3IniJ7eiKDz5oKEhuSZzAKHLF0479SazQtC2FR7ZZ+CHFgC9hG/Yp+Mu6hIIjL1AS+d4JrNT23Vnvr9p12lMdSM9vfIFvBAeOLsnE+llhOTzNvya5NcS3z2hesGkO5m/m6wtJxl1TN3IDT+WsVxSYBwLtej5g9DibusDw3k85HK3bzlXEkoxZBToljy4TQ4Br+ag6iUiiUQ3C3W5xv/qGk2hTTKwzcfF88xm0Avk0hFmm+HbUOAZDnO+SRiKGg8jsn4HOYoE3bg45UXJXiaX9C6yL4QsFKvPQLuR2vPgUlgEvCdrCB9JoUZWlkyhIHr5Qyyeqx5pY/tZi3WjrutIEkYBJ9/n3KsFilC4BJkkyroC4C2EcQkbXdXVb89H8NqopejVYXJYwEFpwA7hG9cMKRyaRXpd1oAn25ACdZfPy/bVkAzERTu+yVKMD17mzkZqDXsawhWXpgnn4qXu9rFCvrirP9PX4Cp9RMs4JYyxqIBdCw0etuyAFbtCuoRhpp3/jSBuly7Ptci+rXbcsSNW7Gxm5NM7quR/EoUoyoFqqgcL1KVZ1YOcV4RbUELLYQEyrx0Y4uvN2uQQBhUkATgEi8YykFgKxnUV5HXguut2vRqXBzru0B/BL2q4GE150ZelzwyesN/nubkV+v+YB8iobzaExA74F7hmJRXyIXDC7asD0hXQwNqRj0fDRJ93Z0pPx5Plf2dC5dehrql3Tec2hUZ+x34izAQWjs1ebjeaokTgVLWeP7LGrPh9GQ7gb7r7siERTA6fKqfDk9mSxZsok58+7nyu6TVl+JssVdjqxrgaOMogLGRqUUCAtsWVPeQhq5LfirXpd2DVHzTqVriDy7yVwK1XRZTTU3f/4nZ6KFGbgtExHUB0GaHIKgaTa6t9a3khYBWY1tByDV+ocBzagYlGqJj50jSLBMa4sO/P44ndBSbYlYhqTbi6uuxEtvtOgHSPp5pTZFyPKSbvGZGpswfQFOitSLP9VkPuayJvPBsTxd/FJ5Rtd9u9/AVg5HRGZIeincY+2CGu66PkqOIv9u8UbYvo3QeATWuUYV9WRdARbfV4/C15KmpMPt2soX1TRhHzReG2FCRtxti9tjFl2Ou49PC4OBaN8Ostgm/BpCr1yvmLfChonZtOF8nCkw9rIMwfIzQku3g7/ROms+KTj84kfnqSaI8V4Mc9cs6Wv42JhY2cw+cY9+Kh6yhfh9Llh/HgGzSY+1IkHaJmx55qOYeb45edE7ziXefrWBOyKjgAkpMZKybIk3dJvXscHWriHAsd5AbZCeyKkOF02z2n/w0/lPoiXYwgCN5OuJeXZgaSUWGRC+Iy2HF3pIJodVy7Fv5P8EU/MeF7HfZRArGNabxPLib0z0rhSNZ8b3fXw84j5wy8seK4EJNCba1YOFxK52VSAPCEYbqLdo22GyCvIlIsll3UU1hdGAfkEaE2IvPP6vsaMihdDN38KUKv65Xes1l3dZP0PJyksKns0DtpgA6WIrvzYamA54o40SDoe3GN1w3AH8Y9q/x2oVgBBai7xesQhRx992joW6m/DJIGd4ttCaTeKZZlZXifhfmSMUQ5C4/ksC7m7oSNp2SRauTLvaYFB8dwBTuAwP6NO44MmjB2tNjeBKo/K3269qu09Si8f70ZtrziCBHY4XE05ekUvrGN0mFwkrbjj+bUa52NhZIBbRqYKFUwLq3jS7E+f4s2xK0yIG6e9t+75HQQojTEK+UJzRSvru9qSQtMV9cgdQnIuLaIQHn/3TgGBSJ/u5xhBUryOcbSdB5n6ZQyTL9+a+MIcc1tqV2FqKzcwPIbhbuyu0szag5+3B+J0bxYYJBgDyZt/gN+qyZnCgH8HggBgdW0PFFUuSsO/h5GD2KQ2A3KeOnxk6kcmzz4wSBkY6zex7xtZRQuUd8oNu5J5xDeV9RCf0yWIN+mfvOFhHTW3SW/R1eLpRZJ5hlWdabDWFOCJEmr9eMoEgcF6fWU7AXNxYCRSFbx0RPecwvPpLgRv1LpJLpYdt9jjbya9+lQZ19qrijF/Fz3NIYHOzzscb3Fgs5c+zQB0mkpdA+mswUl5aUXU+4lv9APJ/liTYtY6MJ3NfRBJMp+XPgjsdp7bd+XifGvqJ0E8W7/IffEXufF5ORVg+ih7g0/wLoJckiwy7IcIMzTmvLpgSAMs3VbHiayl0QvAp47fW0ZZw2t5wDNQjZHMzx+iO3aiKkPxY6c1uEnn0w1sSpaZ5j1P5wHoQPU/1Jj0uc+sqzxaLo2mRkLltz3JRSIkLV5EAD/amivNC8zpZbhfF7w9wBfkMSJEA2X2yjL5L7b/svRmWUUION9YCh93wigDQXNbB+JtMs83i9YlJ7BaRpxqw1rgQS1H/hQKHHkDG+MSHs24kjbrdVKjzSfJkZfRi0YT6ATBk/8oczlCXAqLPobbYeTApuwqRuUtH1IcSEkAXfGm0BXnkUQ5MAuetKBcoHayAWOMjHEvQBHg0Qa44Nal1QYjyFw9hI5u/LW2dArmjRY7gawYp8mMevgjOYxbx4Wu0NolwsQGIWiBtcWW/n3I/acgVzFuKLRKvtEh9T7BwxtpGWKwfh1gxeZqoGfECxqzNDn8vqO3ZMRaH3Jb6W926vn3rHCLxDCNi02BxQwaAYTf7STg7aNOP6t8OtVuix2hSvMIqjIrdNo3DvFQgxbU0mnsasJO5cBONZpUlV/80RfX2xJRRUS0/SD8EuLjiQrB7fl1hdACwoycCs8pPsZZ8xnK/xPZjo7hwtc6huSRmD04OV2mRT7QMKTaSVmL/qftghJ+ujsPn1doFVptDwsfK3un8oZIZJ7rrFd/3tEfnnWoRWeGkzSSmwvi2pJjWK9i69k5/ctMYogwmVXm/tnYWduMXQVjZovEeR4CnXihI0ZluY6ZQ/hHu/LmZpreYW42DtbsoPtNLl4xNcYVqtnSYwaSvC8nxbUuLa+KM20JzPY3fDsjvFioSSxkPT89G0ZhKvPP8OHPuHd3OLXEW3pDdwRfNweu56uflYsybE0+Lu6/Lx6xh/Aq8M/y8IFrAQlCmUXxeefVg12pcjQvTN7ckLpKX9Cj16nfRTGEvsJLast8X9Zk6DrrP/3orbAPPOgBLYd95GeCG7YZeaIRdAOt7Flh24SU25aqb03abK3DwhrPBX4lnZk6ogsz9y4zEh3zsd8vmIGnJTO5k0pt/8qjTo2See5EP7gbCm4dZ3euW8bHfkTplq6vjXPzKHbcBYdr42M4jOGaP7aE9KEu42CNEUkJdTyRBkjSevFy4UfA0SLsgTn3x0MZKaRuQhwFtm6un1HoRVAyGvITYyTGeczM3QVgZ0Ei0HOlpzevQ/H+acGMGj9sYzVbbD34n7JgJrBWzHAOQaWaz1ntaBGuqrYBcEJAylsVfCloYF85fNHCwPouVRXPJcbNucZwX7F/eKk6ReAqo6sqCQFP/AkGED1hGwtQ69Wki9lc4BTvR9Zl09QOfNF5XYZiRKZCtFfiA61YyecYZGxJpgMLKO0qYqb2HEiz4wx5v2lpj8D9aiVb1a77SIbmb0Oxt/wGSVCp1LZbkGD7X/FVJXJE2is8fNIaboqOfq4MzX8Y/lw9nokKq9OtPOsVvMQX2kWp2/EkWuBFLbvrls1Eq320tBrv/Mdh5B/dVImMIHNwvV9BqqKhHvy97W8m/qwqQpSDyhpMIP63c567vf1Qg/hpQ+mH/KYGaEJOvs85qGpLLLyAJ1b4l88LEDrKS4as0xDtnezNvgYpKlJJHuRhUaXwCMREsFMMMOz3NfZQJ9BjNO3pgFkvOCvSnCeLCaD4CSu6wuXqE6t6+SuB3uHj6doduzMDqnVZ3aH5Kbfphc503fIYlCcrAy9J4HnmfOfj41gpgvtmvQkWuXz2WUlXIjVeWCZYl3L2tW9r6yR5O4n3f+SpdV2A1fKxiD829R+abrlpXeb/xu0QDTPOxewPOW4yi2jqgxPH6nJ9/WzpmudV35HLaMzOP3MeoFJ4eZNhFutEH9hH1Pvx1yLYnc32QCj03SPr5uo1IuX2uYxvX2JS6XdJJY9UluORzaoBuV0rOhA03FPaAGevxi+L+VGhgEpm5v1FNpfthSVC/V0dUAkcN64bH1UU4t2CGwHkp7ElTrWkEADUI25liXkO0SQQX5WyrbwlPe28aaE+/RMJfAZ1j3EBcbgvdxrpZFCMmpH4RULKeMZBiOVWqKFuwZCeqZvBgZz3ka/f/9fYAMWHSODlfbIfbWMA48yhf8G/lITu0qIG3FVTtawJPqAb04u/LmXEkhWQXDVXNSIJMw6ieJmC9b542iDQMUItVgsjSelPc9J550bo/BJgCe1cLw2bLJ05EIRqGbo1YBW/71E1cZy2gvPtsbQSvoh3LF+Eyir3lf4NjX4LjM6Ok4IIUEi9i+biAl4dCyNikV8EP+trgMUfKRQWYvwMGai1rndBT/vudzmem5Ie9sW51wi5pYHveZC8BEWxL6qzrfU2Pr1G6KxY+u7KrW25ox0C1neDf5oDTBrTVBBxBOIIfmnYxwt7OyJblnCw7bHTNErt3BNapIMfZA2+1AelinbwaKmdYv9NUEqwWGr6VIF+W+pHs+wnpd7V21Eh+tGh05JQYUHODng56Bq46M4Ypl/ion7nesUR0rzUnpGzM5T/Y7wU1zWPkDQEHz5ND+uKksVuuN5tc8Z07pF4853WAXM1KrhQLemocERpGE/N/PtdjSqhndYUH08z2g60B9zg9rfsjAjPXIoP+M5sFEEGvflt1ivu9nbqk+R15SkTjeXAHhNTwNCX/x4MEqQ6IjrW/okM/pmy9/MYKGL+A6O+BbS1MYy3SaV5OPh4uuddQpbNd5reDp5lL1aNDcYf/wWWjS0jGwjRZkUM+QGyW0czQvc/G+rf1CDzwgJwiEttsdL/UsmTZmf7p3vTcyEpwuHPMSDFlPwSlhxcDIJUWU+ytdz/ts7n9jnfbj/TVHa0nMnj6HQyZHcXx73mnv2I2jGS7i8P2SvgfwtQjImCQfsk3/w/zInISzwD83L0yqX4hIVKfJOK3e4AC+I0CSi2xuKImT5OGkNZ3L5SxxjjbdvaMWFemiNwQrDLQj+4h0TkTLjHRd7jU2LrhNlReeMqZ6LhntljV1gQrme3DQpUjAj4q/umnSvpH1WuwtLGzyQgUJwp40uX19YzaEN8LbFcIFof8/C6r9APWXgsOmG6epLFzu+CeZnv9q41JEoFoPdDo/GeVm6BJcEuLw3k1enHx4DjvNsLULtF3SSFvvTdwCc4pbhBpTuWnrX1o46dl6PxtWzZtiDhPBB/zsriwgcRpp8IWplUbKRTAO4hR9I4LUdKACXZCZA2obocW36tPBFHdX2bbps0lBp5I+HZAeoR9EGH/W/khuBgnvkrhlmTXkFsAEDQfUGZMZHpbEDHXNV1Kazd4Ydp8fSNiDKJZ8d38c1VbJNSPmeW/UDddKvEIKVx41econ185N5zhbEJesVH03acPPk9/58IW6uiHnJLrmIIOW430uqIQkICyKfrBbNVAXQRc3qh93o2ZITv2oM+kHoCEpR9ZT/4Q0uxQ5pQ+75bIqaS+rh/ICB67grT3ubqwE2QLRbtOyO4m17oAt4aRevBnl71tgm/PReATtJWbnWPMYH59WpZairH8WNpHZZl9jiR7ZJ0ixZFtDCvWqrbY6+vvFljSkK2mCC3i84ni88KbfbyQmNYdUx5NZD3bwQa6sjMPnjluWO/1wtFVbG34Apl88d7UJ0HX/lRjD2BzToqhKyNPYu8afcgKMJwXnVRGPbNIiFXWfK+CYEmblh+0N8fKP1HpeyWsCbHcqXZQnPYSfbYUnsuEy0xqVjxvf3lGG+YJe9EricGNYHOhmBG6+ndwQtcSz02N7SvIXLTbxQQGJGXTDhH7M1CrzuhzJQqdp2qSLPNEcy40px5T+4hfCruQL+9/zyNQ6s99bxOmbnP2ZcYFe+xy/dbyESFzQV8Mt/A9Ni0TvEayzaToUL1WPeX8jGJ3VpogC6FHookelzWrXPgmC2mzK/y+oMWI4ObaO7OrR/91n+4nRNfNO8javWwENycm070oXtXaCH9tFRR2ZGBDGs+MWHQlhmbPSFmNpWREB5HivuQxrlYniNA+J/FNNW4cwpEq0wlBD5NcgYdCGTJLgiOUhjwKaeNGpyel0Fygk7E4LMC9Fl8LpT8i7zMmg6e/iZuyBAq0EEDuqh1mBWGlZ6aMks5BEWtggy0LYwyKK37gm36hWa626GeZcHM5Ln5xVSRMqy+PM5SFlyYpK9B/u2vAMQRWNzw0ewjqjrucUoLpEt+tYl4WLWg2HZgp1aNcKcT4kZ0MT6xVvzsetoXz8lEtFroF1O6YRrpWFT6xP9WAztyIOPbuy0+PoJMSwDoHD0VsTaMnhPrJ9HOxU4xEG0RlZNlTyagwI1H5FhiLb4Dqid5Ep/K/5Y/hkvOwLIqyHC9fjXr6LK9UbLGiXGrapuvR/Uv+loJzAJeKXt0X9WAnKahFRkt1b5jl3iW5Vznvpwlta3/7ELI1YyH0XadN1J7X2qPaTvW5mip6G1DaDtAId3kEnRMFLyxCMcfFL0BNUXJll1rJlFkeswPQlhf9qGahlfaVKEzwTwHqmlh7eR27R2AyOQ3PbdA+Ac3PMg/fqtFFq0V33OyFtYa8QrgRBFxdxytKbEG1nGm5Z55DEJtebOMIrxHNIcJ/h/uLExoQaF3WqrLINuuddVC6jY/LyN8vxi8XJ3uRMLFrgJJqH6ObH6L4WH5RDCGxghMKGz8irOLqWGiiDdQ05wIQ13/nDd25/7eiBnO+XXl8MoKLhN0dT6nzCkX6/qAlwV/bDLGxwiGtiNrCigifb1vRLNGny0RuwyC0I+YpFhipRR9yj2JNGN1txphvRyZRSwmjJKY0wW4Ab7qABn6QCI0BpQlgA2Ds6Mi2Q4BochHwa6vRuW+pcoaADNZBMRIsa5EZDHFt3HHVbZ2fXxFLWh9e2geb064AjJVYFb0+kdP0kcOseC12dNgIYpEDfupiRYQ/lyfFdVf+B8QTOW+kaMeviCiFX2R4ozWl+LgmcpU39TuqubGiUYFAs55a4BzyFr+SxNFcsR5VNlmAv7gMpSwOYNN25i4T05Np3OjyREPiT6voRSjUfeVs1Y1RaaMt6+RbBrJ4DFhSrVZsdA5NA/GE79PEA+umiyPKgElL1EUDQHnu1suCUyhAov325ST/jmXTGgBBF06NCU/Zv6zY8EgbtGkKD/RjWmmvXEnCigDlfYhlHPYFsfAnvzcAQ/h3jVXG9pvLSvRj8q0qnPulE2NrGgUgB0Ld4oYXObrwjU1u/I5jTGI4NHmCaK/Cxv1TO4dPgMKZ9VX9EAZQTg990fjQtmpGRUY0ftq+EQJ7IC2K81KNVfxalMEvFtqfTvuDDC6xVPI0pCBuT/Bnxnyii1kIom+2hczh3Xlo+OFd+2ZLMv0OPzF0+U3zIEEq8yQTYefqNzOIteYOVENB5JLxJgiFlaKTMFpNNmQD3B/CjAMwIPoF47ahPZnAzNy+dJXsXsvaEUKwkNXkWaVku7UTPQJQSpmHkm369SVGQmejxEOX37G3GhdVe1Qf2Ch28yt3Kq/YNEnXLKIn1A+EdxrUAACnoNDhd/e8yZ6O/0RaxhMHfQmjWnBmk1hb9nO68iogbSZF0Q4Y9oae0xxc7nYusSp+fbMeJv7O+XWEL4VlOSt7F+Iqe61ru1wK3GOhU6K7dozrwuG81awof6OYpNkDt4QmhUMlKWwi6fkFZgHJQ+zYVkH3RUIk9UMD9SRzF0fQfzswRbp9g+6tLRMlFQcMN7lc2qXTdtVY8pY2bjBBWuOR7zf/j0Cyy0zuN+QnQTYcmBj58LoVssvCXU9WHOr8dwyzfuS7bHKHkYf/p90A4im2dtA9J4McDXqpbILVIth4wRPHDS9tu3avPWfF6HzKHowjhDa7/WDBv7BHtVdZkJf05Kj9J5n43Tr+p4XXrM9uFN1omd7jpzAkw2VVb70IciIrKj6FE7jr3QXeDYltB4cvRuFBa8KA+0KmrNnRBF5829z32y5JwI/7f3RY+boAAAA==" alt="การ์ตูนถือไม้บรรทัด" class="w-16 sm:w-20 h-auto chibi-sticker animate-sticker-bob">
                             <div>
                                 <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-royal-900">ใบงาน</h3>
-                                <p class="text-xs sm:text-sm text-slate-500">คลิกเลือกใบงานที่ 1 - 6 เพื่อเปิดดูเอกสารฉบับเต็ม</p>
                             </div>
                         </div>
                     </div>
@@ -911,6 +917,50 @@
                             </div>
                         </button>
 
+                    </div>
+
+                    <!-- หมวดย่อย: ใบงานการสัมมนาหลังฝึก -->
+                    <div class="mt-10 pt-8 border-t-2 border-dashed border-royal-900/15">
+                        <div class="flex items-center justify-between mb-6 px-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-royal-900 text-ambermath-400 flex items-center justify-center text-xl shadow-md border-2 border-ambermath-500/60">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-royal-900">ใบงานการสัมมนาหลังฝึก</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <button onclick="openPDF(pdfLinks.seminar, 'ใบงานการสัมมนาหลังฝึก')" class="bg-royal-900 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl border-4 border-royal-800 hover:border-ambermath-500 transition-all hover:-translate-y-1.5 text-left flex flex-col justify-between group relative">
+                                <div class="w-full aspect-[3/4] overflow-hidden bg-royal-950 border-b-2 border-ambermath-500/40 p-2 flex items-center justify-center">
+                                    <img
+                                        src="https://drive.google.com/thumbnail?id=1rXDi8CZJuZsQ8R_j4XvrrCennZxkypJl&sz=w1200"
+                                        alt="หน้าปกใบงานการสัมมนาหลังฝึก"
+                                        loading="lazy"
+                                        class="w-full h-full object-contain rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
+                                        onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center text-white/70 gap-2 p-4\'><i class=\'fa-solid fa-file-pdf text-4xl text-ambermath-400\'></i><span class=\'text-xs text-center\'>ไม่สามารถโหลดภาพหน้าปกได้</span></div>';"
+                                    >
+                                </div>
+
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="inline-block bg-ambermath-500 text-white font-heading font-extrabold text-xs px-3 py-1 rounded-full shadow mb-2">
+                                            สัมมนาหลังฝึก
+                                        </span>
+                                        <h4 class="font-heading font-bold text-white text-base leading-snug group-hover:text-ambermath-300 transition-colors">
+                                            ใบงานการสัมมนาหลังฝึก
+                                        </h4>
+                                    </div>
+
+                                    <div class="mt-4 pt-2.5 border-t border-royal-700/80 flex items-center justify-between text-ambermath-400 text-xs font-heading font-semibold">
+                                        <span><i class="fa-solid fa-chalkboard-user mr-1"></i> คณิตศาสตร์ • Internship 1</span>
+                                        <span class="group-hover:translate-x-1 transition-transform">เปิดดู <i class="fa-solid fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
                     </div>
 
                 </div>
@@ -1184,36 +1234,49 @@
     <!-- ========================================================================= -->
     <!-- 5. ส่วนท้ายเว็บไซต์ (FOOTER)                                              -->
     <!-- ========================================================================= -->
-    <footer class="bg-royal-950 text-white border-t-4 border-ambermath-500 py-10 px-6">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-    
-    <!-- ฝั่งซ้ายชิดซ้าย (กิน 6 คอลัมน์) -->
-    <div class="md:col-span-6">
-      <div class="flex items-center gap-3 mb-3">
-        <div class="w-9 h-9 rounded-lg bg-ambermath-500 flex items-center justify-center font-bold text-white shadow">
-          ∑π
+    <footer class="bg-royal-950 text-slate-300 pt-12 pb-8 px-4 border-t-4 border-ambermath-500 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-royal-800">
+                
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-ambermath-500 text-white flex items-center justify-center font-heading font-extrabold">
+                            ∑π
+                        </div>
+                        <span class="font-heading font-bold text-lg text-white">Internship 1</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        แฟ้มสะสมผลงานการปฏิบัติการสอนในสถานศึกษา 1<br>
+                        สาขาวิชาคณิตศาสตร์ คณะครุศาสตร์<br>
+                        มหาวิทยาลัยราชภัฏพิบูลสงคราม
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider mb-3 text-ambermath-400">
+                        เมนูลัดนำทาง
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                        <button onclick="navigateTo('home')" class="text-left hover:text-ambermath-400 transition-colors">• หน้าแรก</button>
+                        <button onclick="navigateTo('logbook')" class="text-left hover:text-ambermath-400 transition-colors">• แบบบันทึกปฏิบัติการ</button>
+                        <button onclick="navigateTo('game')" class="text-left hover:text-ambermath-400 transition-colors">• เกม Smart Shopper Pro</button>
+                        <button onclick="openPDF(pdfLinks.ws1, 'ใบงานที่ 1 : การวิเคราะห์หลักสูตร')" class="text-left hover:text-ambermath-400 transition-colors">• ใบงานที่ 1 - 3</button>
+                        <button onclick="openPDF(pdfLinks.ws4, 'ใบงานที่ 4 : การวัดและประเมินผลการเรียนรู้')" class="text-left hover:text-ambermath-400 transition-colors">• ใบงานที่ 4 - 6</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-start md:items-end justify-between">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-5 py-2.5 rounded-full bg-royal-800 hover:bg-ambermath-500 hover:text-royal-950 text-white font-heading text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 border border-royal-700">
+                        <i class="fa-solid fa-arrow-up"></i> กลับขึ้นด้านบน
+                    </button>
+                    <p class="text-xs text-slate-400 mt-4 md:mt-0">
+                        จัดทำโดย <span class="text-ambermath-300 font-medium student-name-display">นายนิรวิทธ์ อรุณวิง</span> (6712131023)
+                    </p>
+                </div>
+
+            </div>
         </div>
-        <span class="text-xl font-bold tracking-wide">Internship 1</span>
-      </div>
-      <p class="text-slate-300 text-sm leading-relaxed">
-        แฟ้มสะสมผลงานการปฏิบัติการสอนในสถานศึกษา 1<br>
-        สาขาวิชาคณิตศาสตร์ คณะครุศาสตร์<br>
-        มหาวิทยาลัยราชภัฏพิบูลสงคราม
-      </p>
-    </div>
-
-    <!-- ฝั่งขวาชิดขวาสุด (กิน 6 คอลัมน์ จัดชิดขวาด้วย ml-auto / items-end) -->
-    <div class="md:col-span-6 flex flex-col items-start md:items-end justify-between gap-6">
-      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-5 py-2.5 rounded-full bg-royal-800 hover:bg-royal-700 border border-royal-600 text-sm font-medium transition flex items-center gap-2">
-        ↑ กลับขึ้นด้านบน
-      </button>
-      <p class="text-sm text-slate-300 md:text-right">
-        จัดทำโดย <span class="text-ambermath-400 font-semibold">นายนิรวิทธ์ อรุณวิง</span> (6712131023)
-      </p>
-    </div>
-
-  </div>
-</footer>
+    </footer>
 
     <script>
         const pdfLinks = {
@@ -1227,7 +1290,8 @@
             ws3: 'https://drive.google.com/file/d/1JvLwlg7AslQEEcZ-gAoIyOQfSksl8RxX/preview',
             ws4: 'https://drive.google.com/file/d/1F9-dPW1M5FO3oDzU_hGv3q7cxe1d7s-p/preview',
             ws5: 'https://drive.google.com/file/d/1pNoNrP4s7OIYnGo1RIN1niwtX3thMZ3L/preview',
-            ws6: 'https://drive.google.com/file/d/14nP94ZDzt0j7TZlXBQRpYcHG5QY38IBt/preview'
+            ws6: 'https://drive.google.com/file/d/14nP94ZDzt0j7TZlXBQRpYcHG5QY38IBt/preview',
+            seminar: 'https://drive.google.com/file/d/1rXDi8CZJuZsQ8R_j4XvrrCennZxkypJl/preview'
         };
 
         const trainingPhotos = [
